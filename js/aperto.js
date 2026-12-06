@@ -2,10 +2,12 @@
   /* language menu: tap to open on touch screens */
   var l=document.querySelector('.ap-lang'),b=document.querySelector('.ap-lang-btn');
   if(l&&b){b.addEventListener('click',function(e){e.stopPropagation();l.classList.toggle('open')});document.addEventListener('click',function(){l.classList.remove('open')})}
-  /* referral: remember ?ref=NAME and add it to every Lemon Squeezy checkout link */
+  /* referral + language: remember ?ref=NAME and add both to every Stripe checkout link as client_reference_id (letters, digits, - and _ only) */
   try{var p=new URLSearchParams(location.search).get('ref');if(p)localStorage.setItem('aperto_ref',p.toLowerCase().replace(/[^a-z0-9-]/g,''))}catch(e){}
   var r='';try{r=localStorage.getItem('aperto_ref')||''}catch(e){}
-  if(r){document.querySelectorAll('a[href*="lemonsqueezy.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+'checkout[custom][ref]='+encodeURIComponent(r)})}
+  var lg=(document.documentElement.lang||'en').toLowerCase().slice(0,2).replace(/[^a-z]/g,'')||'en';
+  var cr='l-'+lg+(r?'_r-'+r:'');
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+'client_reference_id='+encodeURIComponent(cr)});
   /* contact form */
   var f=document.getElementById('ap-contact');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();
