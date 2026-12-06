@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "note": "Add real quotes from real clients, then set enabled to true. Keep the name and place the client agreed to. Add translations by adding es/fr/de/it/pt/el keys inside quote.",
+  "items": [
+    {"name": "", "place": "", "quote": {"en": ""}}
+  ]
+}
