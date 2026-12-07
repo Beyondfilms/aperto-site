@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://apertocrm.com/sitemap.xml
